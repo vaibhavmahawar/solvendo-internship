@@ -1,0 +1,6 @@
+{
+  "expected_correct": 24,
+  "expected_brier": 0.06,
+  "how_you_measured": "Expected correctness is based on two-pass review against official treaty, NATO, WTO, ICC, IAEA, UN and other institutional records. Twelve claims were directly supported, twelve were contradicted by official records, and six depended on private or non-public information and were classified as unverifiable. The Brier estimate is a conservative internal estimate, not an official score.",
+  "review_limitations": "The claims were evaluated as of the supplied 2026-12-04 date. Official records can change after that date. Claims involving confidential meetings, internal legal assessments, staffing decisions, or non-public annexes cannot be independently established from public evidence."
+}

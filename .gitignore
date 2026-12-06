@@ -1,4 +1,5 @@
+.venv/
 __pycache__/
 *.py[cod]
-.evaluation_matches.csv
-.DS_Store
+.pytest_cache/
+problem-b/evidence/cache/

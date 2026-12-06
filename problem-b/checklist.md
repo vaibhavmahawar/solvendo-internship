@@ -1,0 +1,30 @@
+# Problem B Completion Checklist
+
+- [x] Create Problem B repository structure
+- [x] Copy and validate `claims.json`
+- [x] Confirm exactly 30 unique claims
+- [x] Categorize claims and identify compound assertions
+- [x] Complete first-pass research
+- [x] Complete second-pass date/status/source review
+- [x] Record primary-source URLs and reasoning
+- [x] Calibrate confidence values
+- [x] Generate `answers.json`
+- [x] Generate `claims_check.json`
+- [x] Run official format checker — passed with repository-local Python 3.13.17
+- [x] Run independent structural validation
+- [x] Record limitations and unverifiable claims
+- [ ] User review of consequential/unverifiable claims
+- [x] Build deterministic guardrail module
+- [x] Add offline source fixtures through replay tests
+- [x] Add synthetic positive and negative claims
+- [x] Add no-source fallback tests
+- [x] Add stale-source tests
+- [x] Add source-conflict tests
+- [x] Add prompt-injection tests
+- [x] Add compound-claim tests
+- [x] Add confidence calibration tests
+- [x] Run official format checker on generated outputs
+- [x] Run all automated tests
+- [x] Review failed scenarios and fix the empty-evidence fallback bug
+- [ ] Run optional live-source smoke test
+- [x] Generate final automated test report
