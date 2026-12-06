@@ -135,3 +135,59 @@ annexes, internal legal opinions, or non-public personnel decisions cannot be
 independently verified unless an authoritative public record establishes them.
 Offline tests validate structure, evidence policy, fallback behavior, safety, and
 calibration logic; they do not replace final factual review of live primary sources.
+
+## Future improvements
+
+### Problem A
+
+Future work for the company-record reconciliation system would focus on improving
+recall without sacrificing precision or the runtime constraint:
+
+- Add a larger labeled validation set and separate train, development, and hidden-test
+  style evaluations.
+- Calibrate match thresholds by jurisdiction, company type, field completeness, and
+  data quality rather than relying only on global thresholds.
+- Improve multilingual and transliteration-aware normalization for company names,
+  addresses, legal suffixes, and regional abbreviations.
+- Add learned or statistically calibrated pair scoring as an optional layer above the
+  deterministic blocking and normalization pipeline.
+- Introduce active-learning review queues for borderline matches and use reviewed pairs
+  to improve blocking keys and scoring weights.
+- Add stronger duplicate and one-to-many conflict handling, including explainable
+  rejection reasons for ambiguous candidates.
+- Expand robustness testing with malformed CSVs, encoding differences, missing columns,
+  adversarial name variants, and very large input files.
+- Add repeatable profiling, memory-use benchmarks, and regression thresholds for runtime,
+  candidate recall, precision, recall, and F1.
+- Preserve deterministic output by versioning normalization rules, scoring parameters,
+  and evaluation configuration.
+
+### Problem B
+
+Future work for the claim-verification workflow would focus on stronger evidence
+coverage, reproducibility, and calibration:
+
+- Build a source registry containing official domains, source types, publication dates,
+  treaty identifiers, and authority levels.
+- Add structured citation capture with document titles, page or section references,
+  excerpts, retrieval timestamps, and content hashes.
+- Add a historical-source resolver that checks whether the evidence was publicly
+  available by the claim's `as_of` date.
+- Improve compound-claim decomposition so each atomic fact receives its own evidence
+  and verdict before the final claim-level decision is assembled.
+- Add explicit source conflict workflows that compare terminology, scope, publication
+  date, and legal status instead of selecting the newest source automatically.
+- Introduce retrieval caching and immutable evidence snapshots for reproducible live-mode
+  runs.
+- Add source-specific adapters for treaty databases, government records, court opinions,
+  and institutional statistical databases.
+- Calibrate confidence using held-out labeled claims and track reliability diagrams,
+  expected calibration error, and Brier score over time.
+- Expand adversarial testing for prompt injection, fabricated citations, stale pages,
+  misleading tables, redirects, inaccessible PDFs, and partial source content.
+- Add a human-review queue for conflicting authoritative evidence and high-impact
+  unverifiable claims.
+- Separate structural validity, evidence validity, factual correctness, and calibration
+  into independent CI gates.
+- Periodically re-run live-source smoke tests while keeping the committed offline
+  fixtures unchanged for reproducibility.
