@@ -159,11 +159,33 @@ Problem B uses a two-pass research workflow:
 6. Assign a conservative verdict and calibrated confidence.
 7. Run schema and evidence guardrails before accepting the answer.
 
+Primary sources are preferred, including UN Treaty Collection, NATO, WTO, IAEA,
+ICC, court, government, and depositary records. Secondary sources may help locate
+primary material but are not sufficient final evidence on their own.
+
 The evidence policy rejects unsupported LLM output, search snippets, blogs,
 social posts, missing excerpts, stale sources, secondary-only evidence, partial
 compound support, invalid confidence, and conflicting authoritative sources.
-Missing public evidence is not treated as proof of falsity; the safe fallback is
-`unverifiable` with confidence `0.34`.
+
+A `supported` or `contradicted` verdict requires a valid authoritative source,
+non-empty evidence, direct relevance to the claim, a compatible historical date,
+and verification of every atomic part of a compound claim. Missing or invalid
+sources, empty excerpts, stale sources, secondary-only evidence, partial
+compound evidence, invalid verdicts, out-of-range confidence, conflicting
+authoritative sources, and confidential claims are rejected or routed to the
+conservative fallback:
+
+```json
+{
+  "verdict": "unverifiable",
+  "confidence": 0.34
+}
+```
+
+Missing public evidence is not automatically treated as proof that a claim is
+false. Claims involving confidential meetings, undisclosed documents, internal
+legal assessments, or non-public staffing information remain unverifiable unless
+a public authoritative record establishes them.
 
 ### Problem B validation
 
@@ -173,6 +195,65 @@ secondary sources, conflicting sources, treaty terminology, compound claims,
 private claims, prompt-injection cases, invalid model output, and conservative
 fallback behavior.
 
+The harness reports schema pass rate, evidence coverage, primary-source coverage,
+unsupported-verdict count, fallback rate, historical-date compliance,
+compound-claim completeness, accuracy, macro-F1, confusion matrix, confidence
+statistics, and multiclass Brier score. For Brier scoring, the selected verdict
+receives the submitted confidence and the remaining probability is split equally
+between the other two verdicts.
+
+### Submission and audit files
+
+- `problem-b/answers.json` — final answer for all 30 claims.
+- `problem-b/claims.json` — original claim input.
+- `problem-b/claims_check.json` — expected performance estimate and methodology.
+- `problem-b/research_notes.md` — methodology, claim analysis, and source notes.
+- `problem-b/checklist.md` — implementation and review checklist.
+- `problem-b/check_format.py` — official output-format checker.
+- `problem-b/guardrails.py` — deterministic evidence and verdict validation.
+- `problem-b/live_adapter.py` — optional live retrieval adapter.
+- `problem-b/test_runner.py` — offline test runner.
+- `problem-b/run_tests.ps1` — one-command test execution.
+- `problem-b/TEST_REPORT.md` — generated test summary.
+- `problem-b/evidence/` — source extracts and evidence snapshots.
+- `problem-b/tests/` — deterministic automated test suite.
+
+The current validation result is 19 passing automated tests and a passing
+official format checker for exactly 30 answer objects. The internal estimate is
+24 correct answers out of 30 and an expected Brier score of approximately 0.06.
+These are internal estimates, not guarantees of the evaluator's final factual
+score.
+
+### Limitations
+
+Claims based on confidential meetings, private communications, undisclosed
+annexes, internal legal opinions, or non-public personnel decisions cannot be
+independently verified unless an authoritative public record establishes them.
+Offline tests validate structure, evidence policy, fallback behavior, safety,
+and calibration logic; they do not replace final factual review of live primary
+sources.
+
 See [problem-b/TEST_REPORT.md](problem-b/TEST_REPORT.md),
 [problem-b/research_notes.md](problem-b/research_notes.md), and
 [problem-b/checklist.md](problem-b/checklist.md).
+
+### Future Problem B improvements
+
+- Build a source registry containing official domains, source types, publication
+  dates, treaty identifiers, and authority levels.
+- Capture document titles, page or section references, excerpts, retrieval
+  timestamps, and content hashes in structured citations.
+- Add a historical-source resolver that checks whether evidence was public by the
+  claim's `as_of` date.
+- Improve compound-claim decomposition so every atomic fact receives evidence
+  before the claim-level decision is assembled.
+- Add explicit source-conflict workflows that compare terminology, scope,
+  publication date, and legal status.
+- Introduce retrieval caching and immutable evidence snapshots for reproducible
+  live-mode runs.
+- Calibrate confidence with held-out claims using reliability diagrams, expected
+  calibration error, and Brier score.
+- Expand adversarial testing for prompt injection, fabricated citations, stale
+  pages, misleading tables, redirects, inaccessible PDFs, and partial content.
+- Add human review for conflicting authoritative evidence and high-impact
+  unverifiable claims.
