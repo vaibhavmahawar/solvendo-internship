@@ -137,6 +137,46 @@ These are development estimates only; the hidden evaluation set is not included.
 
 Run instructions are in [problem-a/SETUP.md](problem-a/SETUP.md).
 
+### Problem A limitations
+
+- The supplied `sample_key.csv` is only a sample, so development precision,
+  recall, F1, and candidate-recall estimates may not equal hidden-test results.
+- The final configuration is below the 90-second requirement but has less margin
+  than the lean name-focused configuration because secondary-field blocks expand
+  the candidate pool.
+- Postal-code and phone blocks are supported but cannot contribute when those
+  columns are absent, as in the supplied dataset.
+- Regex aliases and legal-suffix rules are intentionally conservative; unusual
+  languages, scripts, transliterations, or local corporate forms may require
+  additional configuration.
+- Records with heavily corrupted names and no agreeing address, jurisdiction,
+  date, registry, postal, or phone evidence may remain unverifiable.
+- The deterministic scorer does not learn from new labels automatically and
+  currently uses a globally tuned threshold and ambiguity margin.
+- One-to-many relationships and duplicate real-world entities can remain
+  ambiguous when the registers do not contain enough distinguishing evidence.
+
+### Future Problem A improvements
+
+- Add a larger labeled validation set with separate development and hidden-test
+  style evaluations.
+- Calibrate thresholds by jurisdiction, field completeness, name commonness, and
+  data quality instead of relying only on global settings.
+- Improve multilingual and transliteration-aware normalization for names,
+  addresses, legal suffixes, and regional abbreviations.
+- Add learned or statistically calibrated pair scoring above the deterministic
+  blocking and normalization layer.
+- Introduce active-learning review queues for borderline matches and use reviewed
+  pairs to improve blocking keys and scoring weights.
+- Add stronger duplicate and one-to-many conflict handling with explainable
+  rejection reasons for ambiguous candidates.
+- Expand robustness tests for malformed CSVs, encoding differences, missing
+  columns, adversarial name variants, and very large input files.
+- Add repeatable memory-use benchmarks and regression thresholds for runtime,
+  candidate recall, precision, recall, and F1.
+- Version normalization rules, scoring parameters, and evaluation configuration
+  to preserve deterministic output across releases.
+
 ## Problem B — Claim Verifier
 
 ### Problem
