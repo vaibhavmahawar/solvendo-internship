@@ -22,7 +22,6 @@ solvendo-internship-2026/
 │   ├── claims_check.json
 │   ├── research_notes.md
 │   ├── evidence/
-│   ├── prompt-history/
 │   └── tests/
 └── prompt-history/
 ```
@@ -56,5 +55,6 @@ Set-Location problem-b
 ./run_tests.ps1
 ```
 
-The repository keeps research notes, evidence references, and prompt history so
-that the final judgments can be audited and reproduced.
+The repository keeps research notes and evidence references so that the final
+judgments can be audited and reproduced. Any repository-level prompt history is
+kept outside the Problem B directory.
