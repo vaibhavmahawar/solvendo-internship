@@ -1,0 +1,6 @@
+{
+  "expected_precision": 0.9259,
+  "expected_recall": 0.8187,
+  "expected_f1": 0.8690,
+  "how_you_measured": "Measured with evaluate.py against the 1,649 non-null positive pairs in sample_key.csv and the 920 sampled A records whose B value is null. Predictions are restricted to sampled A records for scoring; the sample is not a complete answer key, so these are development estimates rather than hidden-test guarantees. Candidate recall was 0.9557 and is reported separately because pairs excluded during blocking cannot be recovered by scoring."
+}

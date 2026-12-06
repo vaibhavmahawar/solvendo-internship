@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+.evaluation_matches.csv
+.DS_Store
